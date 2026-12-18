@@ -33,20 +33,49 @@ export const pillars: Pillar[] = [
   },
 ];
 
-export const contactColumns = [
+export interface ContactColumn {
+  n: string;
+  label: string;
+  lines: string[];
+  cta: string;
+}
+
+// Arranged alphabetically by pillar AND alphabetically within each list,
+// with previously combined items (Keynotes, Panels, Summits; Governance, Risk)
+// listed individually for clarity.
+export const contactColumns: ContactColumn[] = [
   {
-    label: "SPEAKING",
-    lines: ["Keynotes. Panels. Summits.", "Corporate governance.", "African financial systems.", "Women in leadership."],
-    cta: "INVITE TO SPEAK →",
+    n: "01",
+    label: "AFRICA MISSION",
+    lines: [
+      "AADA collaboration.",
+      "Actuarial capacity building.",
+      "Pan-African partnerships.",
+    ],
+    cta: "GET IN TOUCH →",
   },
   {
+    n: "02",
     label: "BOARD & ADVISORY",
-    lines: ["Independent Non-Executive Director.", "Risk. Governance.", "Strategic oversight."],
+    lines: [
+      "Governance.",
+      "Independent Non-Executive Director.",
+      "Risk.",
+      "Strategic oversight.",
+    ],
     cta: "BOARD ENQUIRIES →",
   },
   {
-    label: "AFRICA MISSION",
-    lines: ["AADA collaboration.", "Actuarial capacity building.", "Pan-African partnerships."],
-    cta: "GET IN TOUCH →",
+    n: "03",
+    label: "SPEAKING",
+    lines: [
+      "African financial systems.",
+      "Corporate governance.",
+      "Keynotes.",
+      "Panels.",
+      "Summits.",
+      "Women in leadership.",
+    ],
+    cta: "INVITE TO SPEAK →",
   },
 ];

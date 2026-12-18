@@ -19,12 +19,17 @@ export function StatsMarquee() {
       const { gsap } = await getGsap();
 
       ctx = gsap.context(() => {
-        gsap.fromTo(".sm-stat", { opacity: 0, y: 32 }, {
-          opacity: 1, y: 0,
-          duration: 0.9, stagger: 0.15, ease: "power3.out",
+        gsap.from(".sm-stat", {
+          opacity: 0,
+          y: 24,
+          duration: 0.75,
+          stagger: 0.12,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
           scrollTrigger: {
-            trigger: ref.current, start: "top 78%",
-            toggleActions: "play none none reset",
+            trigger: ref.current,
+            start: "top 86%",
+            once: true,
           },
         });
       }, ref);
@@ -40,27 +45,19 @@ export function StatsMarquee() {
       ref={ref}
       style={{
         background: "#0F1F3D",
-        padding: "clamp(64px, 10vh, 112px) 0",
+        padding: "clamp(56px, 9vh, 104px) 0",
       }}
     >
       <div
-        className="px-6 md:px-16"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
-          gap: "clamp(24px, 4vw, 56px)",
-        }}
+        className="px-6 md:px-16 grid grid-cols-1 sm:grid-cols-3"
+        style={{ gap: "clamp(28px, 4vw, 56px)" }}
       >
         {stats.map((s, i) => (
-          <div
-            key={i}
-            className="sm-stat"
-            style={{ opacity: 0 }}
-          >
+          <div key={i} className="sm-stat">
             {/* Number */}
             <div style={{
               fontFamily: "var(--font-cormorant)",
-              fontSize: "clamp(56px, 7vw, 120px)",
+              fontSize: "clamp(56px, 7vw, 112px)",
               fontWeight: 600,
               color: "#B5892B",
               lineHeight: 0.88,
@@ -73,7 +70,7 @@ export function StatsMarquee() {
             <div style={{
               fontFamily: "var(--font-mono)",
               fontSize: "var(--text-label)",
-              color: "rgba(255,255,255,0.85)",
+              color: "rgba(255,255,255,0.88)",
               letterSpacing: "var(--tracking-wide)",
               marginBottom: "8px",
             }}>
@@ -83,9 +80,9 @@ export function StatsMarquee() {
             {/* Context */}
             <div style={{
               fontFamily: "var(--font-cormorant)",
-              fontSize: "clamp(16px, 1.6vw, 22px)",
+              fontSize: "clamp(17px, 1.6vw, 22px)",
               fontStyle: "italic",
-              color: "rgba(255,255,255,0.60)",
+              color: "rgba(255,255,255,0.68)",
               lineHeight: "var(--leading-snug)",
             }}>
               {s.context}

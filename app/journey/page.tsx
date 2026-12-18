@@ -197,10 +197,19 @@ export default function JourneyPage() {
                 fontSize: "var(--text-body)",
                 color: "rgba(255,255,255,0.80)",
                 lineHeight: "var(--leading-loose)", maxWidth: "480px",
+                marginBottom: "32px",
               }}>
                 From Deloitte London to the boardrooms of Continental Africa.
                 Every role earned. Every market entered on purpose.
               </p>
+              <div style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "11px",
+                color: "rgba(255,255,255,0.56)",
+                letterSpacing: "0.16em",
+              }}>
+                SCROLL TO EXPLORE TIMELINE &darr;
+              </div>
             </div>
           </div>
 
@@ -210,7 +219,7 @@ export default function JourneyPage() {
               src="/images/yeside-seated.jpg"
               alt="Yeside Kazeem"
               fill
-              priority
+              preload
               sizes="(max-width: 767px) 100vw, 32vw"
               style={{ objectFit: "cover", objectPosition: "center top" }}
             />
@@ -321,49 +330,104 @@ export default function JourneyPage() {
             })}
           </div>
 
-          {/* Bottom HUD */}
+          {/* Bottom HUD with Prev / Next step controls */}
           <div style={{
             position: "absolute",
             bottom: 0,
             left: 0,
             right: 0,
-            padding: "20px clamp(24px, 6.5vw, 96px)",
+            padding: "18px clamp(24px, 6.5vw, 96px)",
             display: "flex",
             alignItems: "center",
-            gap: "28px",
-            background: "rgba(8,8,8,0.6)",
-            backdropFilter: "blur(8px)",
+            gap: "24px",
+            background: "rgba(8,8,8,0.75)",
+            backdropFilter: "blur(10px)",
+            borderTop: "1px solid rgba(255,255,255,0.08)",
           }}>
             <div ref={hudLabelRef} style={{
               fontFamily: "var(--font-mono)", fontSize: "var(--text-label)",
-              color: "rgba(255,255,255,0.4)", letterSpacing: "var(--tracking-label)",
-              flexShrink: 0, minWidth: "220px",
+              color: "rgba(255,255,255,0.72)", letterSpacing: "var(--tracking-label)",
+              flexShrink: 0, minWidth: "240px",
             }}>
               {orderedStops[0]?.year} · {orderedStops[0]?.org}
             </div>
 
             <div style={{
-              flex: 1, height: "1px",
-              background: "rgba(255,255,255,0.08)",
+              flex: 1, height: "2px",
+              background: "rgba(255,255,255,0.12)",
               position: "relative",
             }}>
               <div
                 ref={progressRef}
                 style={{
                   position: "absolute", inset: 0,
-                  background: "#1B3A6B",
+                  background: "#B5892B",
                   transformOrigin: "left center",
                   transform: "scaleX(0)",
                 }}
               />
             </div>
 
-            <div ref={hudCounterRef} style={{
-              fontFamily: "var(--font-mono)", fontSize: "var(--text-label)",
-              color: "rgba(255,255,255,0.4)", letterSpacing: "var(--tracking-label)",
-              flexShrink: 0,
-            }}>
-              01 / {String(orderedStops.length).padStart(2, "0")}
+            <div className="flex items-center gap-3 flex-shrink-0">
+              <button
+                type="button"
+                aria-label="Previous stop"
+                onClick={() => {
+                  const outer = outerRef.current;
+                  if (!outer) return;
+                  const top = outer.offsetTop;
+                  const total = outer.offsetHeight - window.innerHeight;
+                  const curIdx = Math.round(((window.scrollY - top) / Math.max(total, 1)) * (orderedStops.length - 1));
+                  const prevIdx = Math.max(0, curIdx - 1);
+                  const targetY = top + (prevIdx / (orderedStops.length - 1)) * total;
+                  window.scrollTo({ top: targetY, behavior: "smooth" });
+                }}
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "12px",
+                  color: "#ffffff",
+                  background: "rgba(255,255,255,0.08)",
+                  border: "1px solid rgba(255,255,255,0.18)",
+                  padding: "6px 12px",
+                  cursor: "pointer",
+                }}
+              >
+                ← PREV
+              </button>
+
+              <div ref={hudCounterRef} style={{
+                fontFamily: "var(--font-mono)", fontSize: "var(--text-label)",
+                color: "rgba(255,255,255,0.72)", letterSpacing: "var(--tracking-label)",
+                minWidth: "62px", textAlign: "center",
+              }}>
+                01 / {String(orderedStops.length).padStart(2, "0")}
+              </div>
+
+              <button
+                type="button"
+                aria-label="Next stop"
+                onClick={() => {
+                  const outer = outerRef.current;
+                  if (!outer) return;
+                  const top = outer.offsetTop;
+                  const total = outer.offsetHeight - window.innerHeight;
+                  const curIdx = Math.round(((window.scrollY - top) / Math.max(total, 1)) * (orderedStops.length - 1));
+                  const nextIdx = Math.min(orderedStops.length - 1, curIdx + 1);
+                  const targetY = top + (nextIdx / (orderedStops.length - 1)) * total;
+                  window.scrollTo({ top: targetY, behavior: "smooth" });
+                }}
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "12px",
+                  color: "#ffffff",
+                  background: "rgba(255,255,255,0.08)",
+                  border: "1px solid rgba(255,255,255,0.18)",
+                  padding: "6px 12px",
+                  cursor: "pointer",
+                }}
+              >
+                NEXT →
+              </button>
             </div>
           </div>
         </div>
