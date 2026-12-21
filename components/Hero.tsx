@@ -1,42 +1,12 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { LINKEDIN } from "@/data/home";
-import { getGsap } from "@/lib/gsap";
 
 export function Hero() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let ctx: { revert: () => void } | null = null;
-
-    async function init() {
-      const { gsap } = await getGsap();
-
-      ctx = gsap.context(() => {
-        // Gentle entrance on load only — no scroll-linked shear, stack, or fade-out
-        // so the headline, portrait, and positioning statement never disappear on scroll.
-        const tl = gsap.timeline({ delay: 0 });
-        tl.from(".yk-n1",    { y: 28, opacity: 0, duration: 0.7, ease: "power3.out", clearProps: "transform,opacity" });
-        tl.from(".yk-n2",    { y: 28, opacity: 0, duration: 0.7, ease: "power3.out", clearProps: "transform,opacity" }, "-=0.5");
-        tl.from(".yk-sub",   { y: 14, opacity: 0, duration: 0.55, stagger: 0.08, ease: "power2.out", clearProps: "transform,opacity" }, "-=0.4");
-        tl.from(".yk-cta",   { y: 12, opacity: 0, duration: 0.5, ease: "power2.out", clearProps: "transform,opacity" }, "-=0.3");
-        tl.from(".yk-photo", { opacity: 0, duration: 0.75, ease: "power2.out", clearProps: "opacity" }, "-=0.6");
-      }, ref);
-    }
-
-    init();
-
-    return () => { ctx?.revert(); };
-  }, []);
-
   return (
     <section
       id="top"
-      ref={ref}
       className="relative w-full overflow-hidden"
       style={{ background: "#ffffff" }}
     >
