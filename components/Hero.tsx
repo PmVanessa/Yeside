@@ -32,11 +32,11 @@ export function Hero() {
       {/* Grounded two-column layout: text left, portrait right on desktop; stacked on mobile.
           Scrolls naturally with the page — no fixed overlay or horizontal shear. */}
       <div
-        className="yk-hero-grid relative z-10 w-full"
-        style={{ minHeight: "calc(100vh - 60px)", marginTop: "60px" }}
+        className="yk-hero-grid relative z-10 w-full lg:min-h-[calc(100vh-60px)]"
+        style={{ marginTop: "60px" }}
       >
         {/* Text column */}
-        <div className="yk-names px-6 md:px-16 py-12 lg:py-20 flex flex-col justify-center" style={{ minWidth: 0 }}>
+        <div className="yk-names px-6 md:px-16 py-9 md:py-12 lg:py-20 flex flex-col justify-center" style={{ minWidth: 0 }}>
           <h1 style={{ margin: 0 }}>
             <span
               className="yk-n1 block"

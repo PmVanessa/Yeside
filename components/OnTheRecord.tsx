@@ -137,17 +137,15 @@ export function OnTheRecord() {
   return (
     <section
       id="on-the-record"
+      className="py-14 md:py-24"
       style={{
         background: "#F8F7F5",
-        paddingTop: "clamp(64px, 10vh, 112px)",
-        paddingBottom: "clamp(72px, 11vh, 124px)",
       }}
     >
       <div className="px-6 md:px-16">
         {/* Section header */}
         <div
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-8"
-          style={{ marginBottom: "clamp(36px, 5vh, 56px)" }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 md:gap-8 mb-9 md:mb-14"
         >
           <div>
             <div
@@ -218,7 +216,7 @@ export function OnTheRecord() {
         </div>
 
         {/* Grouped achievement sections — unified middle-ground card scale */}
-        <div className="flex flex-col" style={{ gap: "clamp(40px, 6vh, 64px)" }}>
+        <div className="flex flex-col gap-10 md:gap-14">
           {visibleGroups.map((group) => (
             <div key={group.id}>
               {/* Category heading bar */}

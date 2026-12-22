@@ -1,8 +1,3 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import { getGsap } from "@/lib/gsap";
-
 const stats = [
   { n: "20+", label: "YEARS",   context: "Two continents. One direction." },
   { n: "12+", label: "ROLES",   context: "From analyst to board director." },
@@ -10,47 +5,15 @@ const stats = [
 ];
 
 export function StatsMarquee() {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    let ctx: { revert: () => void } | null = null;
-
-    async function init() {
-      const { gsap } = await getGsap();
-
-      ctx = gsap.context(() => {
-        gsap.from(".sm-stat", {
-          opacity: 0,
-          y: 24,
-          duration: 0.75,
-          stagger: 0.12,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: ref.current,
-            start: "top 86%",
-            once: true,
-          },
-        });
-      }, ref);
-    }
-
-    init();
-
-    return () => { ctx?.revert(); };
-  }, []);
-
   return (
     <section
-      ref={ref}
+      className="py-12 md:py-20"
       style={{
         background: "#0F1F3D",
-        padding: "clamp(56px, 9vh, 104px) 0",
       }}
     >
       <div
-        className="px-6 md:px-16 grid grid-cols-1 sm:grid-cols-3"
-        style={{ gap: "clamp(28px, 4vw, 56px)" }}
+        className="px-6 md:px-16 grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12"
       >
         {stats.map((s, i) => (
           <div key={i} className="sm-stat">

@@ -8,11 +8,6 @@ import { getGsap } from "@/lib/gsap";
 
 const orderedStops = [...stops].reverse();
 
-// Photos shown in specific stop panels (keyed by orderedStops index)
-const stopPhotos: Record<number, string> = {
-  5: "/images/yeside-coral.jpg",   // NAS President — the historic moment
-};
-
 export default function JourneyPage() {
   const outerRef      = useRef<HTMLDivElement>(null);
   const stickyRef     = useRef<HTMLDivElement>(null);
@@ -106,7 +101,7 @@ export default function JourneyPage() {
         <div style={{
           fontFamily: "var(--font-mono)", fontSize: "var(--text-label)",
           color: "rgba(255,255,255,0.68)", letterSpacing: "var(--tracking-label)",
-          lineHeight: 1.7, marginBottom: "36px",
+          lineHeight: 1.7, marginBottom: variant === "horizontal" ? "36px" : "20px",
         }}>
           {stop.city} · {stop.country}
         </div>
@@ -117,7 +112,7 @@ export default function JourneyPage() {
             ? "var(--text-display)"
             : "var(--text-head)",
           fontWeight: 600, color: "#ffffff",
-          lineHeight: 1.0, marginBottom: "14px",
+          lineHeight: 1.0, marginBottom: "12px",
           letterSpacing: "var(--tracking-tight)",
         }}>
           {stop.org}
@@ -126,7 +121,7 @@ export default function JourneyPage() {
         <div style={{
           fontFamily: "var(--font-mono)", fontSize: "var(--text-label)",
           color: "rgba(255,255,255,0.72)", letterSpacing: "var(--tracking-label)",
-          textTransform: "uppercase" as const, marginBottom: "32px",
+          textTransform: "uppercase" as const, marginBottom: variant === "horizontal" ? "32px" : "20px",
         }}>
           {stop.role}
         </div>
@@ -159,12 +154,12 @@ export default function JourneyPage() {
     <main style={{ background: "#080808" }}>
 
       {/* ── Page hero ─────────────────────────────────────────── */}
-      <section className="relative w-full overflow-hidden" style={{ minHeight: "80vh" }}>
+      <section className="relative w-full overflow-hidden md:min-h-[80vh]">
         {/* Two-column layout: text left, photo right */}
-        <div className="flex flex-col md:flex-row" style={{ minHeight: "80vh" }}>
+        <div className="flex flex-col md:flex-row md:min-h-[80vh]">
 
           {/* Text column */}
-          <div className="relative flex-1 px-6 md:px-16 pt-36 pb-24 flex flex-col justify-center">
+          <div className="relative flex-1 px-6 md:px-16 pt-24 pb-12 md:pt-36 md:pb-24 flex flex-col justify-center">
             <div className="absolute pointer-events-none select-none" style={{
               fontFamily: "var(--font-cormorant)",
               fontSize: "clamp(160px, 28vw, 400px)",
@@ -259,75 +254,49 @@ export default function JourneyPage() {
               willChange: "transform",
             }}
           >
-            {orderedStops.map((stop, i) => {
-              const photo = stopPhotos[i];
-              return (
-                <div
-                  key={i}
-                  style={{
-                    width: "100vw",
-                    height: "100%",
-                    flexShrink: 0,
-                    background: stop.bg,
-                    display: "flex",
-                    flexDirection: "row",
-                  }}
-                >
-                  {/* Text */}
+            {orderedStops.map((stop, i) => (
+              <div
+                key={i}
+                style={{
+                  width: "100vw",
+                  height: "100%",
+                  flexShrink: 0,
+                  background: stop.bg,
+                  display: "flex",
+                  flexDirection: "row",
+                }}
+              >
+                {/* Text */}
+                <div style={{
+                  flex: 1,
+                  padding: "80px clamp(40px, 6.5vw, 96px) 120px",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  position: "relative",
+                  overflow: "hidden",
+                }}>
+                  <StopContent stop={stop} variant="horizontal" />
+                  {/* Year watermark — editorial presence */}
                   <div style={{
-                    flex: 1,
-                    padding: "80px clamp(40px, 6.5vw, 96px) 120px",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    position: "relative",
-                    overflow: "hidden",
+                    position: "absolute",
+                    right: "clamp(40px, 6.5vw, 96px)",
+                    bottom: "-0.1em",
+                    fontFamily: "var(--font-cormorant)",
+                    fontSize: "clamp(140px, 22vw, 320px)",
+                    fontWeight: 700,
+                    color: "#ffffff",
+                    opacity: 0.04,
+                    lineHeight: 1,
+                    letterSpacing: "-0.03em",
+                    pointerEvents: "none",
+                    userSelect: "none",
                   }}>
-                    <StopContent stop={stop} variant="horizontal" />
-                    {/* Year watermark — fills empty right space when no photo */}
-                    {!photo && (
-                      <div style={{
-                        position: "absolute",
-                        right: "clamp(40px, 6.5vw, 96px)",
-                        bottom: "-0.1em",
-                        fontFamily: "var(--font-cormorant)",
-                        fontSize: "clamp(140px, 22vw, 320px)",
-                        fontWeight: 700,
-                        color: "#ffffff",
-                        opacity: 0.04,
-                        lineHeight: 1,
-                        letterSpacing: "-0.03em",
-                        pointerEvents: "none",
-                        userSelect: "none",
-                      }}>
-                        {stop.year}
-                      </div>
-                    )}
+                    {stop.year}
                   </div>
-
-                  {/* Optional photo */}
-                  {photo && (
-                    <div style={{
-                      width: "clamp(260px, 32vw, 440px)",
-                      flexShrink: 0,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      padding: "40px",
-                    }}>
-                      <Image
-                        src={photo}
-                        alt="Yeside Kazeem"
-                        width={233}
-                        height={216}
-                        sizes="32vw"
-                        style={{ width: "100%", maxWidth: "233px", height: "auto", display: "block" }}
-                      />
-                    </div>
-                  )}
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
 
           {/* Bottom HUD with Prev / Next step controls */}
@@ -435,26 +404,30 @@ export default function JourneyPage() {
 
       {/* ── Mobile: vertical scroll ────────────────────────────── */}
       <div className="md:hidden">
-        <div className="fixed bottom-6 left-1/2 z-50" style={{ transform: "translateX(-50%)" }}>
+        <div className="fixed bottom-5 right-5 z-50">
           <button
+            type="button"
             onClick={() => setMobileNavOpen(v => !v)}
             style={{
-              fontFamily: "var(--font-mono)", fontSize: "var(--text-label)",
+              fontFamily: "var(--font-mono)", fontSize: "11px",
               color: "#ffffff", letterSpacing: "var(--tracking-label)",
-              background: "rgba(27,58,107,0.95)",
-              border: "1px solid rgba(255,255,255,0.15)",
-              padding: "10px 20px", cursor: "pointer",
+              background: "rgba(27,58,107,0.92)",
+              border: "1px solid rgba(255,255,255,0.18)",
+              padding: "9px 14px", cursor: "pointer",
               backdropFilter: "blur(8px)",
+              boxShadow: "0 6px 20px rgba(0,0,0,0.35)",
             }}
           >
             {orderedStops[activeStop]?.year} · {orderedStops[activeStop]?.city} ↑
           </button>
           {mobileNavOpen && (
             <div style={{
-              position: "absolute", bottom: "100%", left: "50%",
-              transform: "translateX(-50%)", marginBottom: "8px",
+              position: "absolute", bottom: "100%", right: 0,
+              marginBottom: "8px",
               background: "rgba(8,8,8,0.97)",
-              padding: "8px 0", backdropFilter: "blur(12px)", minWidth: "220px",
+              border: "1px solid rgba(255,255,255,0.12)",
+              padding: "8px 0", backdropFilter: "blur(12px)", minWidth: "240px",
+              maxWidth: "calc(100vw - 40px)",
               maxHeight: "60vh", overflowY: "auto",
             }}>
               {orderedStops.map((s, i) => (
@@ -463,7 +436,7 @@ export default function JourneyPage() {
                   href={`#v-stop-${i}`}
                   onClick={() => setMobileNavOpen(false)}
                   style={{
-                    display: "block", padding: "10px 20px",
+                    display: "block", padding: "10px 18px",
                     fontFamily: "var(--font-mono)", fontSize: "var(--text-label)",
                     color: activeStop === i ? "#ffffff" : "rgba(255,255,255,0.68)",
                     letterSpacing: "var(--tracking-label)", textDecoration: "none",
@@ -477,40 +450,46 @@ export default function JourneyPage() {
           )}
         </div>
 
-        {orderedStops.map((stop, i) => {
-          const photo = stopPhotos[i];
-          return (
-            <section
-              key={i}
-              id={`v-stop-${i}`}
-              className={`v-stop-section-${i} relative w-full`}
-              style={{ minHeight: "100vh", background: stop.bg }}
+        {orderedStops.map((stop, i) => (
+          <section
+            key={i}
+            id={`v-stop-${i}`}
+            className={`v-stop-section-${i} relative w-full overflow-hidden`}
+            style={{
+              background: stop.bg,
+              borderTop: "1px solid rgba(255,255,255,0.08)",
+            }}
+          >
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                right: "16px",
+                bottom: "-0.12em",
+                fontFamily: "var(--font-cormorant)",
+                fontSize: "120px",
+                fontWeight: 700,
+                color: "#ffffff",
+                opacity: 0.04,
+                lineHeight: 1,
+                letterSpacing: "-0.03em",
+                pointerEvents: "none",
+                userSelect: "none",
+              }}
             >
-              {/* Photo banner at top of stop, mobile only */}
-              {photo && (
-                <div style={{ width: "100%", padding: "32px 24px 0", display: "flex", justifyContent: "center" }}>
-                  <Image
-                    src={photo}
-                    alt="Yeside Kazeem"
-                    width={233}
-                    height={216}
-                    sizes="100vw"
-                    style={{ width: "100%", maxWidth: "233px", height: "auto", display: "block" }}
-                  />
-                </div>
-              )}
-              <div className="w-full px-6 pb-20" style={{ paddingTop: photo ? "40px" : "112px" }}>
-                <StopContent stop={stop} variant="vertical" />
-              </div>
-            </section>
-          );
-        })}
+              {stop.year}
+            </div>
+            <div className="relative z-10 w-full px-6 py-12">
+              <StopContent stop={stop} variant="vertical" />
+            </div>
+          </section>
+        ))}
       </div>
 
       {/* ── Footer ───────────────────────────────────────────── */}
       <div
-        className="px-6 md:px-16 py-24 flex flex-col md:flex-row items-start md:items-center justify-between gap-8"
-        style={{ background: "#080808" }}
+        className="px-6 md:px-16 pt-14 pb-24 md:py-24 flex flex-col md:flex-row items-start md:items-center justify-between gap-8"
+        style={{ background: "#080808", borderTop: "1px solid rgba(255,255,255,0.08)" }}
       >
         <div>
           <div style={{
